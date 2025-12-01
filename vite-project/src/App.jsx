@@ -81,15 +81,12 @@ export default function App() {
 
                 <Footer />
               </div>
-              {/* Asistente Laura (nuevo, modular): visible solo cuando hay usuario logueado */}
-              {usuario && <LauraAssistant usuario={usuario} />}
-            </FiadosProvider>
-          </StoreProvider>
+            )}
+
+            {/* Asistente Laura (nuevo, modular): visible solo cuando hay usuario logueado */}
+            {usuario && <LauraAssistant usuario={usuario} />}
+          </div>
         </div>
-        {/* Bot LAURA (existente) y Asistente Laura (nuevo, modular): visibles solo cuando hay usuario logueado */}
-        {usuario && <LauraChatBot usuario={usuario} />}
-        {usuario && <LauraAssistant usuario={usuario} />}
-        </ChatBotProvider>
       </FiadosProvider>
     </StoreProvider>
   );
