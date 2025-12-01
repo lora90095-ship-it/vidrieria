@@ -39,11 +39,11 @@ export const frequencyTracker = new QueryFrequencyTracker()
  * Respuestas de saludo con personalidad
  */
 const GREETING_RESPONSES = [
-  '¡Hola! 👋 Estoy acá para ayudarte con tu negocio. ¿Qué necesitas saber?',
-  '¡Hola! 😊 ¿Qué te traes? Cuéntame qué necesitas.',
-  '¡Hey! 👋 Listos para algunos números? 📊',
+  '¡Hola! Estoy acá para ayudarte con tu negocio. ¿Qué necesitas saber?',
+  '¡Hola! ¿Qué te traes? Cuéntame qué necesitas.',
+  '¡Hey! Listos para algunos números? 📊',
   '¡Saludos! 🎯 ¿En qué te ayudo?',
-  '¡Onda! 🤖 Acá estoy para lo que necesites.',
+  '¡Onda! Acá estoy para lo que necesites.',
 ]
 
 /**
@@ -255,7 +255,7 @@ function generateListClientsResponse(data) {
 function generateHelpResponse() {
   frequencyTracker.track(INTENT_TYPES.HELP)
 
-  return `🤖 **Acá estoy para ayudarte. Puedo:**
+  return `**Acá estoy para ayudarte. Puedo:**
 📈 Mostrar qué se vendió más
 📅 Ver ventas de hoy
 📉 Avisar cuando hay stock bajo

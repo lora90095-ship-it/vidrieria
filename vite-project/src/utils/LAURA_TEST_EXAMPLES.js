@@ -95,7 +95,7 @@ console.log('=== PRUEBA 3: Generación de Respuestas ===')
 
 // Test 3a: Saludo
 console.log(generateResponse(INTENT_TYPES.GREETING, {}))
-// → "¡Hola! 👋 Estoy acá para ayudarte..."
+// → "¡Hola! Estoy acá para ayudarte..."
 
 // Test 3b: Top ventas
 console.log(generateResponse(INTENT_TYPES.TOP_SALES, {
@@ -192,7 +192,7 @@ console.log('Entrada:', "hola que vendimos hoy")
 console.log('Respuesta:', result2.response)
 // Resultado:
 // Entrada: hola que vendimos hoy
-// Respuesta: ¡Hola! 👋...
+// Respuesta: ¡Hola! ...
 //            📅 **Hoy:**
 //            ✅ 2 ventas
 //            📦 5 items vendidos

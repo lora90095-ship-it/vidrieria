@@ -142,13 +142,13 @@
 // })
 //
 // console.log(result.response)
-// → "¡Hola! 👋 Estoy acá para ayudarte...
+// → "¡Hola! Estoy acá para ayudarte...
 //    📅 **Hoy:**\n✅ 5 ventas\n📦 23 items vendidos\n💰 $2,500"
 
 // ============================================================================
 
 /**
- * src/hooks/useLauraChatBot.jsx
+ * src/components/LauraAssistant.jsx
  * =============================
  * Hook que integra el motor LAURA con el ChatBotContext.
  *
@@ -164,28 +164,31 @@
 // ============================================================================
 
 /**
- * src/components/LauraChatBot.jsx
- * ===============================
- * Componente UI flotante con:
- * - Motor de intenciones integrado
+ * src/components/LauraAssistant.jsx
+ * ================================
+ * Nuevo componente UI flotante (recomendado):
+ * - Motor de intenciones integrado (usa `lauraEngine`)
  * - Chat bidireccional
  * - Auto-scroll
- * - Estado de carga
- * - Tema violeta (#6e4cb9)
- * - Avatar emoji 🤖
- * - Botones Limpiar y Cerrar
+ * - Estado de typing ("Laura está escribiendo...")
+ * - Paleta moderna: verde agua (#00bfa6), violeta (#8a2be2), rosa (#ff6ec7)
+ * - Avatar circular (SVG) y burbujas redondeadas con sombras suaves
+ * - Historial por sesión en `sessionStorage` (clave `laura_history`)
  *
  * Props:
- * - usuario: objeto Firebase user (para verificar sesión)
+ * - usuario: objeto Firebase user (opcional) — Laura guarda el nombre en memoria de sesión
  *
- * Uso en App.jsx:
- * <LauraChatBot usuario={usuario} />
+ * Uso en `App.jsx` (ejemplo):
+ * import LauraAssistant from './components/LauraAssistant'
+ *
+ * {usuario && <LauraAssistant usuario={usuario} />}
  *
  * El componente automáticamente:
- * 1. Solo se muestra si hay usuario logueado
- * 2. Lee datos de useStore() (sales, products, fiados)
- * 3. Procesa consultas con el motor LAURA
- * 4. Muestra respuestas en el chat
+ * 1. Solo se muestra si hay usuario logueado (en el ejemplo)
+ * 2. Lee datos desde `useStore()` (sales, products, fiados)
+ * 3. Persiste historial en `sessionStorage` bajo `laura_history`
+ * 4. Llama a `lauraEngine.processQuery({ text, storeContext, sessionId })`
+ * 5. Muestra indicador de escritura y anima burbujas
  */
 
 // ============================================================================

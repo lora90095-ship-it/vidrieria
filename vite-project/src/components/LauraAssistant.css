@@ -1,0 +1,44 @@
+@import '../styles/variables.css';
+
+/* LauraAssistant styles - uses global vars */
+.laura-widget { position: fixed; right: 20px; bottom: 20px; z-index: 9999; font-family: Inter, system-ui, Arial; }
+.laura-open-btn {
+  background: linear-gradient(135deg,var(--laura-violet),var(--laura-pink));
+  color: #fff; border: none; padding: 10px 16px; border-radius: 999px;
+  box-shadow: 0 8px 26px rgba(138,43,226,0.18); font-weight:700; cursor:pointer;
+  display:flex; align-items:center; gap:8px;
+}
+.laura-panel {
+  width: 380px; max-width: calc(100vw - 30px); height: 540px;
+  background: var(--laura-bg); border-radius: 18px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.12); display:flex; flex-direction:column; overflow:hidden;
+  border: 1px solid rgba(138,43,226,0.06);
+}
+.laura-header {
+  padding: 14px; display:flex; align-items:center; gap:12px;
+  background: linear-gradient(90deg, var(--laura-violet), var(--laura-pink));
+  color:#fff;
+}
+.laura-avatar {
+  width:48px; height:48px; border-radius:50%; background: rgba(255,255,255,0.18);
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+.laura-title { font-weight:800; font-size:15px; }
+.laura-sub { font-size:12px; opacity:0.95; }
+.laura-body { padding:14px; flex:1; overflow:auto; display:flex; flex-direction:column; gap:10px; background:#fbfdfe; }
+.laura-empty { padding:12px; text-align:center; color:var(--laura-muted); font-size:13px; }
+.laura-bubble { padding:12px 14px; border-radius:16px; max-width:78%; white-space:pre-wrap; word-break:break-word; }
+.laura-bubble.user { background: linear-gradient(135deg,var(--laura-green),#66e2c3); color:#053f35; box-shadow: 0 6px 18px rgba(0,191,166,0.12); align-self:flex-end; }
+.laura-bubble.bot { background: linear-gradient(90deg,#f7f0ff,#fff0fb); color:#1f2937; border:1px solid rgba(138,43,226,0.06); box-shadow:0 4px 12px rgba(138,43,226,0.06); align-self:flex-start; }
+.laura-typing { font-size:12px; color:var(--laura-muted); margin-top:8px; }
+.laura-input-row { padding:12px; display:flex; gap:8px; align-items:center; border-top:1px solid rgba(138,43,226,0.06); background:#fff; }
+.laura-input { flex:1; padding:12px 14px; border-radius:12px; border:1px solid rgba(138,43,226,0.08); outline:none; }
+.laura-send { background: linear-gradient(135deg,var(--laura-green),var(--laura-violet)); color:#fff; border:0; padding:10px 14px; border-radius:12px; font-weight:700; cursor:pointer; }
+
+/* typing dots animation */
+.laura-typing-dots { display:inline-block; vertical-align:middle; }
+.laura-typing-dots span { display:inline-block; width:6px; height:6px; background:#c7c7c7; border-radius:999px; margin:0 2px; opacity:0.4; transform: translateY(0); animation: laura-bounce 1s infinite; }
+.laura-typing-dots span:nth-child(2) { animation-delay: 0.12s; }
+.laura-typing-dots span:nth-child(3) { animation-delay: 0.24s; }
+.laura-typing-dots span:nth-child(1) { animation-delay: 0s; }
+@keyframes laura-bounce { 0% { transform: translateY(0); opacity:0.4 } 50% { transform: translateY(-6px); opacity:1 } 100% { transform: translateY(0); opacity:0.4 } }

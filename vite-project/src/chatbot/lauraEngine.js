@@ -104,7 +104,7 @@ export function processQuery({ text = '', storeContext = {}, sessionId = null } 
     },
 
     UNKNOWN: () => ({ text: 'Lo siento, no entendí. Podés preguntar por stock, ventas de hoy, productos o clientes.', intent: 'UNKNOWN' }),
-    EMPTY: () => ({ text: 'Escribí algo para que te pueda ayudar 😊', intent: 'EMPTY' })
+    EMPTY: () => ({ text: 'Escribí algo para que te pueda ayudar', intent: 'EMPTY' })
   }
 
   const handler = handlers[intent] || handlers.UNKNOWN

@@ -3,7 +3,7 @@
 export function generateWhatsAppMessage({ client = {}, product = {}, reason = '' } = {}) {
   const name = client?.nombre || client?.name || 'Cliente'
   const prodName = product?.name || product?.titulo || product?.id || 'este producto'
-  const greeting = `Hola ${name}! 👋`
+  const greeting = `Hola ${name}!`
   const body = `Te recomiendo ${prodName}. ${reason || 'Creo que te puede interesar según tus compras anteriores.'}`
   const closing = `Si quieres, responde y lo reservo para ti.`
   return `${greeting}\n${body}\n${closing}`

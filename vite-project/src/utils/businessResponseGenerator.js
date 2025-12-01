@@ -223,7 +223,7 @@ export function generatePatternInsightsResponse(sales = [], products = []) {
  * Respuesta genérica para ayuda/capacidades
  */
 export function generateHelpResponse() {
-  return `🤖 **¿Qué puedo hacer?**
+  return `**¿Qué puedo hacer?**
 
 📊 **Ventas & Ganancias:**
   • "¿Qué se vendió hoy?"

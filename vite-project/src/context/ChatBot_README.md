@@ -1,37 +1,31 @@
 # ChatBot Integration README
 
-Este archivo describe cómo integrar y asegurar el `BusinessChatBot` y el `ChatBotProvider` dentro de la aplicación.
+Este archivo describe la integración y uso del asistente `LauraAssistant`.
 
-## Archivos añadidos
-- `src/context/ChatBotContext.jsx` — Contexto del chatbot con utilidades (ejemplos).
-- `src/hooks/useBusinessChatBot.jsx` — Hook para consumir el contexto.
-- `src/components/BusinessChatBot.jsx` — Componente flotante UI para el dueño del negocio.
+> Nota: El antiguo `ChatBotProvider` y los componentes `BusinessChatBot` / `LauraChatBot` fueron retirados. La integración recomendada ahora usa `LauraAssistant`, un componente ligero que se conecta directamente al `StoreContext`.
 
 ## Persistencia del historial
-Por defecto el historial del chat ahora se guarda en `localStorage` bajo la clave por defecto `business_chat_history`.
-- Esto hace que el historial persista entre sesiones del navegador hasta que se borre explícitamente.
-- Si prefieres que el historial solo exista durante la sesión (se borre al cerrar el navegador), edita `ChatBotContext.jsx` y reemplaza `localStorage` por `sessionStorage`.
+Por defecto el nuevo `LauraAssistant` guarda el historial por sesión en `sessionStorage` bajo la clave `laura_history`.
+- Esto hace que el historial se mantenga mientras dure la sesión del navegador, y se borre al cerrar la pestaña/ventana.
+- Si preferís persistencia entre sesiones, podés modificar el componente para usar `localStorage` en vez de `sessionStorage`.
 
-## Cómo integrar
-1. Envuelve tu App (o la pantalla de reportes) con `ChatBotProvider`:
+## Cómo integrar `LauraAssistant`
+1. Importá y renderizá `LauraAssistant` en `App.jsx` (o donde prefieras):
 
 ```jsx
-import { ChatBotProvider } from './context/ChatBotContext'
-import BusinessChatBot from './components/BusinessChatBot'
+import LauraAssistant from './components/LauraAssistant'
 
-function Root(){
+function Root({ usuario }) {
   return (
     <StoreProvider>
-      <ChatBotProvider>
-        <App />
-        <BusinessChatBot isOwnerProp={true} />
-      </ChatBotProvider>
+      <App />
+      {usuario && <LauraAssistant usuario={usuario} />}
     </StoreProvider>
   )
 }
 ```
 
-2. Control de acceso: el componente `BusinessChatBot` verifica el prop `isOwnerProp`. Reemplázalo por tu lógica real de autenticación para asegurar que el bot sea visible solo para el dueño, p. ej. comprobando `auth.user.role === 'owner'` o `useStore().company.isOwner`.
+2. Control de acceso: el componente debe mostrarse solo a usuarios autenticados según tu lógica (ej. `usuario` presente o rol).
 
 ## Dónde conectar tus endpoints
 En `ChatBotContext.jsx` hay funciones de ejemplo:

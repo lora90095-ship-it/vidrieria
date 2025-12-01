@@ -551,18 +551,18 @@ function extractPeriodFromText(text) {
 
 function getGreetingResponse() {
   const responses = [
-    '¡Hola! 👋 Estoy acá para ayudarte con tu negocio. ¿Qué necesitas saber?',
-    '¡Hola! 😊 ¿Qué te traes? Cuéntame qué necesitas.',
-    '¡Hey! 👋 Listos para algunos números? 📊',
+    '¡Hola! Estoy acá para ayudarte con tu negocio. ¿Qué necesitas saber?',
+    '¡Hola! ¿Qué te traes? Cuéntame qué necesitas.',
+    '¡Hey! Listos para algunos números? 📊',
   ]
   return responses[Math.floor(Math.random() * responses.length)]
 }
 
 function getNameGreetingResponse() {
   const responses = [
-    '¡Acá estoy, Lau! 🙋‍♀️\nDecime, ¿qué necesitás?',
-    '¡Presente! 👋 Soy Laura, ¿en qué te puedo ayudar hoy?',
-    '¡A tu orden! 😊 Contame qué necesitás y lo vemos.'
+    '¡Acá estoy, Lau!\nDecime, ¿qué necesitás?',
+    '¡Presente! Soy Laura, ¿en qué te puedo ayudar hoy?',
+    '¡A tu orden! Contame qué necesitás y lo vemos.'
   ]
   return responses[Math.floor(Math.random() * responses.length)]
 }
@@ -570,9 +570,9 @@ function getNameGreetingResponse() {
 function getNameGreetingResponseShort() {
   // Versión corta para prefijo cuando se añadirá la respuesta a la consulta
   const responses = [
-    '¡Acá estoy, Lau! 🙋‍♀️',
-    '¡Presente! 👋',
-    '¡A tu orden! 😊'
+    '¡Acá estoy, Lau!',
+    '¡Presente!',
+    '¡A tu orden!'
   ]
   return responses[Math.floor(Math.random() * responses.length)]
 }

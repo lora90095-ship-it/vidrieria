@@ -4,13 +4,29 @@ import engine from '../chatbot/lauraEngine'
 import memory from '../chatbot/lauraMemory'
 
 // LauraAssistant — visual refresh: colores, burbujas redondeadas, avatar
-export default function LauraAssistant({ sessionId: initialSessionId = null, usuario = null }) {
-  const { sales, products, fiados } = useStore()
+import lauraEngine from '../chatbot/lauraEngine'
+import lauraMemory from '../chatbot/lauraMemory'
   const [open, setOpen] = useState(false)
   const [history, setHistory] = useState(() => JSON.parse(sessionStorage.getItem('laura_history') || '[]'))
-  const [input, setInput] = useState('')
+function SvgAvatar() {
+  return (
+    <svg width="40" height="40" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="48" height="48" rx="10" fill="url(#g)" />
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#8A2BE2" />
+          <stop offset="1" stopColor="#FF4DA6" />
+        </linearGradient>
+      </defs>
+      <g transform="translate(8,10)" fill="#fff">
+        <circle cx="8" cy="6" r="6" opacity="0.95" />
+        <path d="M0 22c0-6 16-6 16 0v2H0v-2z" opacity="0.9" />
+      </g>
+    </svg>
+  )
+}
   const [sessionId] = useState(() => initialSessionId || memory.createSession())
-  const bodyRef = useRef(null)
+export default function LauraAssistant() {
 
   useEffect(() => { sessionStorage.setItem('laura_history', JSON.stringify(history)) }, [history])
   useEffect(() => { if (bodyRef.current) bodyRef.current.scrollTop = bodyRef.current.scrollHeight }, [history, open])
@@ -52,7 +68,7 @@ export default function LauraAssistant({ sessionId: initialSessionId = null, usu
     <div style={{position:'fixed',right:20,bottom:20,zIndex:9999}}>
       <div style={{display:'flex',flexDirection:'column',alignItems:'flex-end',gap:8}}>
         {!open && (
-          <button
+            <button
             onClick={()=>setOpen(true)}
             style={{
               background: 'linear-gradient(135deg, #8a2be2 0%, #ff6ec7 100%)',
@@ -65,8 +81,8 @@ export default function LauraAssistant({ sessionId: initialSessionId = null, usu
               cursor:'pointer'
             }}
             title="Abrir Laura"
-          >
-            <span style={{marginRight:8,fontSize:18}}>🤖</span> Laura
+            >
+            Laura
           </button>
         )}
 
@@ -101,20 +117,20 @@ export default function LauraAssistant({ sessionId: initialSessionId = null, usu
                 justifyContent:'center',
                 fontSize:22,
                 fontWeight:700
-              }}>🤖</div>
+              }}><span style={{fontWeight:800}}>L</span></div>
               <div style={{flex:1}}>
                 <div style={{fontWeight:800,fontSize:15}}>Laura • Asistente</div>
                 <div style={{fontSize:12,opacity:0.95}}>Pregúntame por stock, ventas o clientes</div>
               </div>
               <div>
-                <button onClick={()=>setOpen(false)} style={{border:0,background:'transparent',color:'#fff',cursor:'pointer',fontWeight:700}}>Cerrar ✖</button>
+                <button onClick={()=>setOpen(false)} style={{border:0,background:'transparent',color:'#fff',cursor:'pointer',fontWeight:700}}>Cerrar</button>
               </div>
             </div>
 
             <div ref={bodyRef} style={{padding:14,flex:1,overflow:'auto',display:'flex',flexDirection:'column',gap:10,background:'#fbfdfe'}}>
               {history.length === 0 && (
                 <div style={{padding:12,textAlign:'center',color:'#6b7280',fontSize:13}}>
-                  Hola, soy Laura 👋<br/>Pregúntame sobre: ventas, stock, clientes, estrategias...
+                  Hola, soy Laura<br/>Pregúntame sobre: ventas, stock, clientes, estrategias...
                 </div>
               )}
               {history.map((m, idx) => (

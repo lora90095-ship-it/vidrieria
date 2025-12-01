@@ -193,9 +193,9 @@ export async function processQuery({ text = '', sales = [], products = [], clien
   // Prefijo de saludo cuando corresponda
   let greetingPrefix = ''
   if (addressedToLaura) {
-    greetingPrefix = '¡Acá estoy, Lau! 🙋‍♀️\nDecime, ¿qué necesitás?'
+    greetingPrefix = '¡Acá estoy, Lau!\nDecime, ¿qué necesitás?'
   } else if (hasGreeting) {
-    greetingPrefix = '¡Hola! Qué alegría verte por acá 😊'
+    greetingPrefix = '¡Hola! Qué alegría verte por acá'
   }
   if (normalized.includes('vend') && normalized.includes('hoy')) {
     // ¿Qué se vendió más hoy?
