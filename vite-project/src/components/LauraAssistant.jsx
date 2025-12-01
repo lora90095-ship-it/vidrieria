@@ -26,6 +26,121 @@ export default function LauraAssistant(props) {
   const { usuario = null } = props || {}
   const { sales = [], products = [], fiados = [] } = useStore() || {}
 
+  const [open, setOpen] = useState(false)
+  const [history, setHistory] = useState(() => {
+    try { return JSON.parse(sessionStorage.getItem('laura_history') || '[]') } catch (e) { return [] }
+  })
+  const [input, setInput] = useState('')
+  const [typing, setTyping] = useState(false)
+  const bodyRef = useRef(null)
+  const sessionIdRef = useRef(null)
+  if (!sessionIdRef.current) sessionIdRef.current = lauraMemory.createSession()
+  const sessionId = sessionIdRef.current
+
+  useEffect(() => { sessionStorage.setItem('laura_history', JSON.stringify(history)) }, [history])
+  useEffect(() => { if (bodyRef.current) bodyRef.current.scrollTop = bodyRef.current.scrollHeight }, [history, open])
+
+  useEffect(() => {
+    if (!usuario) return
+    const name = usuario.displayName || usuario.nombre || usuario.email || 'Usuario'
+    try { lauraMemory.remember(sessionId, 'userName', name) } catch (e) { /* ignore */ }
+    const greetedKey = `laura_greeted_${sessionId}`
+    if (!sessionStorage.getItem(greetedKey)) {
+      const greetMsg = `¡Hola ${name}! Soy Laura, tu asistente. Pregúntame por stock, ventas o clientes.`
+      setHistory(h => [...h, { from: 'bot', text: greetMsg, meta: { systemGreeting: true } }])
+      sessionStorage.setItem(greetedKey, '1')
+    }
+  }, [usuario, sessionId])
+
+  const send = async () => {
+    const text = (input || '').trim()
+    if (!text) return
+    setHistory(h => [...h, { from: 'user', text, at: Date.now() }])
+    setInput('')
+    setTyping(true)
+
+    try {
+      const result = await lauraEngine.processQuery({ text, storeContext: { sales, products, fiados }, sessionId })
+      const botText = result && (result.text || result.response || result?.response?.text) || 'Lo siento, no pude procesar eso.'
+      setHistory(h => [...h, { from: 'bot', text: botText, ts: Date.now(), meta: result.meta || {} }])
+    } catch (err) {
+      console.error('[LauraAssistant] error sending query', err)
+      setHistory(h => [...h, { from: 'bot', text: 'Lo siento, hubo un error al procesar tu solicitud.' }])
+    } finally {
+      setTyping(false)
+    }
+  }
+
+  return (
+    <div className="laura-widget">
+      {!open && (
+        <button className="laura-open-btn" onClick={() => setOpen(true)} title="Abrir Laura">
+          <SvgAvatar />
+          Laura
+        </button>
+      )}
+
+      {open && (
+        <div className="laura-panel">
+          <div className="laura-header">
+            <div className="laura-avatar"><SvgAvatar /></div>
+            <div>
+              <div className="laura-title">Laura</div>
+              <div className="laura-sub">Asistente de ventas</div>
+            </div>
+            <div style={{ marginLeft: 'auto' }}>
+              <button onClick={() => setOpen(false)} style={{ border: 0, background: 'transparent', color: '#fff', cursor: 'pointer', fontWeight: 700 }}>Cerrar</button>
+            </div>
+          </div>
+
+          <div className="laura-body" ref={bodyRef}>
+            {history.length === 0 && <div className="laura-empty">Hola, escribe tu consulta</div>}
+            {history.map((m, i) => (
+              <div key={(m.ts || i) + i} className={`laura-bubble ${m.from}`}>
+                <div dangerouslySetInnerHTML={{ __html: (m.text || '').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br/>') }} />
+                {m.meta && m.meta.typing && <div className="laura-typing">Laura está escribiendo... <span className="laura-typing-dots"><span></span><span></span><span></span></span></div>}
+              </div>
+            ))}
+            {typing && <div className="laura-typing">Laura está escribiendo... <span className="laura-typing-dots"><span></span><span></span><span></span></span></div>}
+          </div>
+
+          <div className="laura-input-row">
+            <input className="laura-input" value={input} onChange={e => setInput(e.target.value)} placeholder="Pregunta sobre ventas, stock, clientes..." onKeyDown={e => e.key === 'Enter' && send()} />
+            <button className="laura-send" onClick={send}>Enviar</button>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+import React, { useState, useEffect, useRef } from 'react'
+import { useStore } from '../context/StoreContext'
+import lauraEngine from '../chatbot/lauraEngine'
+import lauraMemory from '../chatbot/lauraMemory'
+import './LauraAssistant.css'
+
+function SvgAvatar() {
+  return (
+    <svg width="40" height="40" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="48" height="48" rx="10" fill="url(#g)" />
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#8A2BE2" />
+          <stop offset="1" stopColor="#FF4DA6" />
+        </linearGradient>
+      </defs>
+      <g transform="translate(8,10)" fill="#fff">
+        <circle cx="8" cy="6" r="6" opacity="0.95" />
+        <path d="M0 22c0-6 16-6 16 0v2H0v-2z" opacity="0.9" />
+      </g>
+    </svg>
+  )
+}
+
+export default function LauraAssistant(props) {
+  const { usuario = null } = props || {}
+  const { sales = [], products = [], fiados = [] } = useStore() || {}
+
   // States and refs (hooks MUST be inside component)
   const [open, setOpen] = useState(false)
   const [history, setHistory] = useState(() => {
